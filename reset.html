@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://hhouxwchxzwnlaogjxjl.supabase.co; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>White Husky password recovery</title>
+<style>body{margin:2rem auto;padding:1rem;max-width:28rem;background:#101925;color:#f8f5ea;font:18px system-ui}input,button{box-sizing:border-box;width:100%;font:inherit;padding:.8rem;margin:.6rem 0}a{color:#80ddd2}[hidden]{display:none}</style></head>
+<body><h1>Password recovery</h1><p id="info" role="status"></p>
+<form id="request" hidden><label>Email address<input type="email" name="email" autocomplete="email" required></label><button>Send reset link</button></form>
+<form id="change" hidden><label>New password (12 characters or more)<input type="password" name="password" autocomplete="new-password" minlength="12" required></label><button>Save new password</button></form>
+<a href="./">Return to TURBOGammon</a><script src="./reset.js" defer></script></body></html>
