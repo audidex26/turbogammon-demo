@@ -23,7 +23,18 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="./favicon.ico"/></head>
+  <link rel="icon" href="./favicon.ico"/>    <style id="sacred-dice-compact-lobby">
+      @media (width < 540px) {
+        #root [data-testid="room-choices"],
+        #root [data-testid="room-rankings"],
+        #root [data-testid="room-stats"] {
+          flex-grow: 0;
+          flex-shrink: 0;
+          flex-basis: auto;
+        }
+      }
+    </style>
+</head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
