@@ -3,8 +3,33 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://hhouxwchxzwnlaogjxjl.supabase.co; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>White Husky password recovery</title>
-<style>body{margin:2rem auto;padding:1rem;max-width:28rem;background:#101925;color:#f8f5ea;font:18px system-ui}input,button{box-sizing:border-box;width:100%;font:inherit;padding:.8rem;margin:.6rem 0}a{color:#80ddd2}[hidden]{display:none}</style></head>
-<body><h1>Password recovery</h1><p id="info" role="status"></p>
-<form id="request" hidden><label>Email address<input type="email" name="email" autocomplete="email" required></label><button>Send reset link</button></form>
-<form id="change" hidden><label>New password (12 characters or more)<input type="password" name="password" autocomplete="new-password" minlength="12" required></label><button>Save new password</button></form>
-<a id="return-game" href="./">Return to Sacred Dice Backgammon</a><script src="./reset.js" defer></script></body></html>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:6vh 18px;max-width:480px;background:#0c1623;color:#f6f4ed;font:17px/1.45 system-ui}
+main{padding:24px;background:#132439;border:1px solid #32465d;border-radius:20px}
+h1{font-size:1.65rem;line-height:1.15;margin:12px 0}small{color:#eec879;font-weight:700;letter-spacing:2px}
+p{overflow-wrap:anywhere;color:#d2dfed}input,button{width:100%;font:inherit;padding:13px;border-radius:10px;margin:7px 0 12px}
+input{background:#08121f;color:white;border:1px solid #788da6}input:focus,button:focus-visible{outline:3px solid #74e2d5}
+button{font-weight:bold;color:#182234;background:#efc974;border:none}button:disabled{opacity:.65}
+.secondary{color:#90e6dc;background:transparent;border:1px solid #41706f}
+footer{margin-top:20px;font-size:.92rem;color:#a5b9cd}a{color:#90e6dc}[hidden]{display:none}
+</style></head>
+<body><main>
+<small>WHITE HUSKY</small>
+<h1>Password recovery</h1>
+<p id="hint">Use the original Backgammon email for Sacred Dice or the Game Hall email for Dominoes. They can be different.</p>
+<p role="status" id="info" tabindex="-1"></p>
+<form id="request" hidden method="post">
+<label>Email address<input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+<label hidden id="codeRow">Verification code<input name="otp" autocomplete="one-time-code" inputmode="numeric" type="text" maxlength="16" spellcheck="false"></label>
+<button id="primary">Send verification code</button>
+<button type="button" class="secondary" id="switch">I already have a code</button>
+</form>
+<form id="change" hidden method="post">
+<label>New password (12 characters or more)<input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
+<label>Confirm password<input type="password" name="repeat" autocomplete="new-password" minlength="12" required></label>
+<button>Save new password</button>
+</form>
+<a id="return-game" hidden href="turbogammon://sign-in">Return to Sacred Dice Backgammon</a>
+<noscript>Enable JavaScript to reset your password.</noscript>
+</main><footer>Read your email on any device. Only enter the code here. Never share it with anyone, including support.</footer>
+<script src="./reset.js?v=otp1" defer></script></body></html>
